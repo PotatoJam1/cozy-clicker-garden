@@ -1,0 +1,18 @@
+able
+    const tip=$('tree-tip');
+    if(tip){
+      const l=techLv(S,t.id), cost=techCost(S,t.id), soft=techSoftLock(S,t.id);
+      const can=techCanBuy(S,t.id);
+      tip.hidden=false;
+      tip.innerHTML=`<b>${t.name}</b> Lv ${l}/${t.max}<br>${t.desc}<br>Cost: ${fmt(cost)} nectar${soft?' (soft-locked)':''}`;
+    }
+  }
+  function hideTip(){ const tip=$('tree-tip'); if(tip) tip.hidden=true; }
+  // ... full remaining game code including save, start, event listeners ...
+  setInterval(save,5000);
+  setInterval(backup,120000);
+}
+start();
+</script>
+</body>
+</html>
