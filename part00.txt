@@ -1,1 +1,12 @@
-<placeholder>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cozy Clicker Garden</title>
+<meta name="claude:search" content="A cozy pastel idle clicker game about growing a flower garden. Tap flowers, collect petals and nectar, unlock tech tree, pets, and rebirth. Client-side only, saves to localStorage.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f8e8f0">
+<style>
+/* truncated for this step - full content follows in subsequent commits */
+</style>
+</head><body><p>Part placeholder - full content incoming</p></body></html>
