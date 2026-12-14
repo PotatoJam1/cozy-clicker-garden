@@ -6,7 +6,7 @@ services:
     runtime: static
     repo: https://github.com/PotatoJam1/cozy-clicker-garden
     branch: main
-    buildCommand: ""
+    buildCommand: "chmod +x build.sh && ./build.sh"
     staticPublishPath: .
     routes:
       - type: rewrite

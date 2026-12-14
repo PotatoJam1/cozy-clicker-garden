@@ -8,33 +8,48 @@ Play in the browser — progress saves to local storage (3 save slots).
 
 ## Play locally
 
-Open `index.html` in any modern browser. No build step required.
+After cloning, run the build once:
+
+```bash
+chmod +x build.sh && ./build.sh
+```
+
+Then open `index.html` in any modern browser. No other build step required.
 
 ## Deploy on Render (static site)
 
-1. Go to [Render Dashboard](https://dashboard.render.com/) → **New** → **Static Site**
-2. Connect the GitHub repo `PotatoJam1/cozy-clicker-garden`
+### Option A — Blueprint (recommended)
+
+1. Go to [Render Dashboard](https://dashboard.render.com/) → **New** → **Blueprint**
+2. Select the repository `PotatoJam1/cozy-clicker-garden`
+3. Apply the blueprint
+
+The `render.yaml` already sets:
+- **Build Command:** `chmod +x build.sh && ./build.sh`
+- **Publish Directory:** `.`
+
+### Option B — Manual Static Site
+
+1. **New** → **Static Site**
+2. Connect this GitHub repo
 3. Settings:
-   - **Build Command:** leave empty (or `echo static`)
-   - **Publish Directory:** `.` (repo root)
-4. Create Static Site → Render will serve `index.html`
-
-Or use the included `render.yaml`:
-
-1. New → **Blueprint**
-2. Select this repository
-3. Apply the blueprint (Static Site service)
+   - **Build Command:** `chmod +x build.sh && ./build.sh`
+   - **Publish Directory:** `.`
+4. Create Static Site
 
 ### Notes
 
 - This is a **client-only** game. Saves stay in the player’s browser (`localStorage`), not on the server.
 - Custom domains and HTTPS work normally on Render static sites.
+- The source is split into `part00.txt` … `part06.txt` so the repo stays easy to push; the build concatenates them into `index.html`.
 
 ## Repo layout
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Full game (UI, art, audio, logic) |
+| `part*.txt` | Game source chunks (concatenated by build.sh) |
+| `build.sh` | Concatenates parts → `index.html` |
+| `index.html` | Generated full game (also committed after build for convenience) |
 | `render.yaml` | Render Blueprint for one-click static deploy |
 | `README.md` | This file |
 
